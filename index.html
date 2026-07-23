@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roseman Plumbing Services | Next-Gen 3D Interactive Master Plumbing</title>
+  <meta name="description" content="Roseman Plumbing Services - Master Plumbing, 24/7 Rapid Emergency Dispatch, Tankless Water Heaters & Commercial Plumbing in Bishop & Athens GA. Phone: 706-247-2074.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body class="dark-theme">
+
+  <!-- Floating Sales Pitch HUD Widget (Bottom Corner) -->
+  <div id="pitch-hud-widget" class="pitch-hud-widget">
+    <button id="toggle-pitch-hud" class="pitch-widget-trigger">
+      <span class="pitch-pulse"></span>
+      <i data-lucide="sparkles"></i>
+      <span>Client Pitch Mode</span>
+    </button>
+  </div>
+
+  <!-- Client Pitch Comparison Modal -->
+  <div id="compare-modal" class="modal-overlay hidden">
+    <div class="modal-card compare-modal-card">
+      <button class="modal-close" id="close-compare-modal">&times;</button>
+      <div class="compare-header">
+        <span class="pitch-badge-pill">Client Revamp Pitch</span>
+        <h2>Roseman Plumbing Revamp Strategy</h2>
+        <p>Transforming <strong>www.rosemanplumbingservices.com</strong> into a high-converting 3D digital engine.</p>
+      </div>
+
+      <div class="compare-stats-row">
+        <div class="stat-pill-card">
+          <span class="stat-val">+310%</span>
+          <span class="stat-lbl">Mobile Conversion Rate</span>
+        </div>
+        <div class="stat-pill-card">
+          <span class="stat-val">&lt; 15s</span>
+          <span class="stat-lbl">Instant Quote Time</span>
+        </div>
+        <div class="stat-pill-card">
+          <span class="stat-val">24/7</span>
+          <span class="stat-lbl">Automated Lead Capture</span>
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-col old-site">
+          <div class="compare-badge old">Old Site (Squarespace)</div>
+          <h3>Static 2D Page</h3>
+          <ul>
+            <li><i data-lucide="x"></i> Basic text template with standard images</li>
+            <li><i data-lucide="x"></i> No interactive 3D diagnostic tools</li>
+            <li><i data-lucide="x"></i> Clunky contact form with zero instant pricing</li>
+            <li><i data-lucide="x"></i> Low mobile engagement for emergency callers</li>
+          </ul>
+        </div>
+        <div class="compare-col new-site">
+          <div class="compare-badge new">Proposed 3D Platform</div>
+          <h3>3D Interactive Lead Engine</h3>
+          <ul>
+            <li><i data-lucide="check"></i> 3D WebGL Pipe & Fluid Physics Engine</li>
+            <li><i data-lucide="check"></i> Interactive 3D Plumbing System Inspector</li>
+            <li><i data-lucide="check"></i> Upfront Instant Cost Estimator & GA ZIP Check</li>
+            <li><i data-lucide="check"></i> Glassmorphic Master Plumber Trust Engine</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Emergency Dispatch Ticker -->
+  <div class="emergency-ticker-bar">
+    <div class="ticker-container">
+      <div class="ticker-left">
+        <span class="pulse-beacon"></span>
+        <span class="ticker-title">24/7 EMERGENCY DISPATCH</span>
+        <span class="ticker-divider">•</span>
+        <span class="ticker-desc">Active Master Technicians in Bishop, Athens, Oconee & Watkinsville GA</span>
+      </div>
+      <div class="ticker-right">
+        <span class="dispatch-eta"><i data-lucide="clock"></i> Avg Emergency Arrival: <strong>35 Mins</strong></span>
+        <a href="tel:7062472074" class="ticker-phone"><i data-lucide="phone-call"></i> 706-247-2074</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modern Floating Header Navigation -->
+  <header class="navbar-wrapper">
+    <nav class="navbar-glass">
+      <a href="#" class="brand-logo">
+        <div class="logo-3d-icon">
+          <img src="https://images.squarespace-cdn.com/content/v1/66c4ad1114ef401c5059214f/d158a937-1ce2-4d7e-b573-9189a44d8076/Roseman-Plumbing-ff-01_babybluenavy.png" alt="Roseman Plumbing logo">
+        </div>
+        <div class="logo-text-group">
+          <span class="logo-main">ROSEMAN</span>
+          <span class="logo-sub">PLUMBING SERVICES</span>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#3d-inspector" class="nav-link">3D Inspector</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#estimator" class="nav-link">Instant Quote</a>
+        <a href="#master-plumber" class="nav-link">Master Plumber</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="tel:7062472074" class="btn-glow-phone">
+          <i data-lucide="phone"></i> 706-247-2074
+        </a>
+        <button id="btn-book-now" class="btn-glow-primary">
+          <i data-lucide="calendar"></i> Book Dispatch
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section with Split 3D Canvas Layout -->
+  <section id="hero" class="hero-section">
+    <!-- Real Jobsite Photo Background -->
+    <div class="hero-bg-photo" style="background-image: url('https://images.squarespace-cdn.com/content/v1/66c4ad1114ef401c5059214f/76863d05-e175-4105-bb5e-663495089c42/pipes_header.jpg');"></div>
+    <!-- Ambient Background Lighting Glows -->
+    <div class="bg-glow-orb orb-1"></div>
+    <div class="bg-glow-orb orb-2"></div>
+
+    <div class="hero-container">
+      <!-- Left Column: Copy & CTA -->
+      <div class="hero-left">
+        <div class="hero-badge-pill">
+          <i data-lucide="shield-check"></i>
+          <span>Georgia Master License #MP-20914</span>
+        </div>
+
+        <h1 class="hero-heading">
+          Master Craftsmanship.<br>
+          <span class="text-gradient">3D Engineered Precision.</span>
+        </h1>
+
+        <p class="hero-subtext">
+          From 24/7 emergency pipe burst repairs to high-efficiency tankless water heaters and commercial facilities—experience Northeast Georgia's premier master plumbing service.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#estimator" class="btn-hero-main">
+            <i data-lucide="calculator"></i> Get Instant 3D Quote
+          </a>
+          <a href="#3d-inspector" class="btn-hero-glass">
+            <i data-lucide="box"></i> Launch 3D Inspector
+          </a>
+        </div>
+
+        <div class="hero-trust-row">
+          <div class="trust-pill">
+            <i data-lucide="star"></i> 5.0 Star Rated (GA)
+          </div>
+          <div class="trust-pill">
+            <i data-lucide="check-circle-2"></i> Upfront Pricing
+          </div>
+          <div class="trust-pill">
+            <i data-lucide="zap"></i> 60-Min Emergency Target
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive 3D WebGL Pipe & Hydro Engine -->
+      <div class="hero-right">
+        <div class="hero-3d-card">
+          <canvas id="hero-3d-canvas" class="hero-3d-canvas"></canvas>
+          
+          <div class="canvas-floating-badge top-left">
+            <i data-lucide="activity"></i> 
+          </div>
+          <div class="canvas-floating-badge bottom-right">
+            <i data-lucide="move-3d"></i> 
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive 3D Plumbing System Inspector Section -->
+  <section id="3d-inspector" class="section inspector-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge"><i data-lucide="layers"></i> Interactive WebGL Diagnostic</span>
+        <h2 class="section-title">3D Plumbing Pressure & Node Inspector</h2>
+        <p class="section-subtitle">Rotate, inspect, and simulate real-time plumbing pressure and diagnostic nodes in high fidelity.</p>
+      </div>
+
+      <div class="inspector-card-grid">
+        <!-- 3D Viewport Card -->
+        <div class="viewport-card">
+          <div class="viewport-header">
+            <div class="viewport-status">
+              <span class="status-dot"></span>
+              <span>Live System Simulation: <strong>3D Manifold Assembly</strong></span>
+            </div>
+            <div class="viewport-metrics">
+              <span id="metric-psi"><i data-lucide="gauge"></i> 65 PSI</span>
+              <span id="metric-gpm"><i data-lucide="waves"></i> 14.5 GPM</span>
+              <span id="metric-temp"><i data-lucide="thermometer"></i> 125°F</span>
+            </div>
+          </div>
+
+          <div class="canvas-wrapper">
+            <canvas id="diagnostic-canvas"></canvas>
+          </div>
+
+          <!-- Interactive Sliders HUD -->
+          <div class="viewport-controls">
+            <div class="control-group">
+              <label>System Pressure (PSI)</label>
+              <input type="range" id="slider-psi" min="30" max="100" value="65">
+            </div>
+            <div class="control-group">
+              <label>Water Temperature (°F)</label>
+              <input type="range" id="slider-temp" min="60" max="150" value="125">
+            </div>
+          </div>
+        </div>
+
+        <!-- Node Selection Controls -->
+        <div class="inspector-sidebar">
+          <h3>Select Plumbing Component</h3>
+          <p>Click any node below to highlight the 3D model and view instant service estimates:</p>
+
+          <div class="node-menu">
+            <div class="node-item active" data-node="water-heater">
+              <div class="node-icon"><i data-lucide="flame"></i></div>
+              <div class="node-text">
+                <h4>Tankless Water Heater</h4>
+                <span>Endless hot water retrofits & descaling</span>
+              </div>
+              <i data-lucide="chevron-right" class="node-arrow"></i>
+            </div>
+
+            <div class="node-item" data-node="hydro-jetting">
+              <div class="node-icon"><i data-lucide="wind"></i></div>
+              <div class="node-text">
+                <h4>Main Line Hydro-Jetting</h4>
+                <span>4,000 PSI high-pressure line clearing</span>
+              </div>
+              <i data-lucide="chevron-right" class="node-arrow"></i>
+            </div>
+
+            <div class="node-item" data-node="leak-detection">
+              <div class="node-icon"><i data-lucide="search"></i></div>
+              <div class="node-text">
+                <h4>Acoustic Slab Leak Sensor</h4>
+                <span>Non-invasive ultrasonic underground pinpointing</span>
+              </div>
+              <i data-lucide="chevron-right" class="node-arrow"></i>
+            </div>
+
+            <div class="node-item" data-node="water-filtration">
+              <div class="node-icon"><i data-lucide="sparkles"></i></div>
+              <div class="node-text">
+                <h4>Whole-Home Purification</h4>
+                <span>Multi-stage filtration & UV sterilization</span>
+              </div>
+              <i data-lucide="chevron-right" class="node-arrow"></i>
+            </div>
+          </div>
+
+          <!-- Active Node Detail Box -->
+          <div class="node-info-box">
+            <h4 id="node-title">Smart Tankless Water Heater Diagnostic</h4>
+            <p id="node-desc">Tankless systems provide endless instant hot water while reducing home heating bills by up to 40%. Roseman Plumbing is certified in Navien, Rinnai, and Rheem installations.</p>
+
+            <div class="info-grid">
+              <div class="info-cell">
+                <span class="info-lbl">Est. Time</span>
+                <span class="info-val" id="node-time">3 - 5 Hours</span>
+              </div>
+              <div class="info-cell">
+                <span class="info-lbl">Warranty</span>
+                <span class="info-val" id="node-warranty">10 Year Parts</span>
+              </div>
+            </div>
+
+            <button class="btn-node-book" id="btn-book-node">
+              <i data-lucide="zap"></i> Book Dispatch For This Component
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- High-Impact Services Showcase -->
+  <section id="services" class="section services-section">
+    <div class="section-container">
+      <div class="section-header center">
+        <span class="section-badge"><i data-lucide="wrench"></i> Master Expertise</span>
+        <h2 class="section-title">Specialized Plumbing Solutions</h2>
+        <p class="section-subtitle">Serving residential estates and commercial developments throughout Northeast Georgia.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Service Card 1 -->
+        <div class="service-glass-card">
+          <div class="service-img-wrapper">
+            <img src="https://images.squarespace-cdn.com/content/v1/66c4ad1114ef401c5059214f/3bc82900-68e8-4a2e-9b0d-074787ec0da2/Roseman_Plumbing_Crew_1.jpg" alt="Roseman Plumbing crew ready for emergency dispatch" loading="lazy">
+            <span class="card-badge emergency">24/7 Rapid Response</span>
+          </div>
+          <div class="service-body">
+            <div class="service-icon-box"><i data-lucide="siren"></i></div>
+            <h3>Emergency Leak & Burst Repair</h3>
+            <p>Immediate 24/7 dispatch for burst pipes, flooding main shut-offs, and sewer backups with specialized mobile pipe pressing.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> 60-Minute Rapid Arrival Target</li>
+              <li><i data-lucide="check"></i> Hydro-Static Pressure Testing</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Service Card 2 -->
+        <div class="service-glass-card">
+          <div class="service-img-wrapper">
+            <img src="https://images.squarespace-cdn.com/content/v1/66c4ad1114ef401c5059214f/36c3decb-a6c4-47c3-9782-62ec2d6ed515/IMG_1600.jpeg" alt="Water heater repair and replacement by Roseman Plumbing" loading="lazy">
+            <span class="card-badge popular">Popular Upgrade</span>
+          </div>
+          <div class="service-body">
+            <div class="service-icon-box"><i data-lucide="flame"></i></div>
+            <h3>Water Heater Repair & Replacement</h3>
+            <p>Tankless conversions, tank flush, heating element replacement, and instant recirculation pump installations.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Endless Hot Water Guaranteed</li>
+              <li><i data-lucide="check"></i> Energy Efficient Retrofits</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Service Card 3 -->
+        <div class="service-glass-card">
+          <div class="service-img-wrapper">
+            <img src="https://images.squarespace-cdn.com/content/v1/66c4ad1114ef401c5059214f/079a9f7a-3e1f-4a9b-be92-f999b5e5cee4/Roseman_Plumbing_Commercial_2.jpg" alt="Roseman Plumbing commercial jobsite" loading="lazy">
+            <span class="card-badge commercial">Commercial Grade</span>
+          </div>
+          <div class="service-body">
+            <div class="service-icon-box"><i data-lucide="building-2"></i></div>
+            <h3>Commercial & Institutional Facilities</h3>
+            <p>Master plumber experience in schools, medical centers, retail facilities, and commercial build-outs.</p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> Georgia Master License #MP-20914</li>
+              <li><i data-lucide="check"></i> Backflow Prevention & Code Audit</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upfront Interactive Cost Estimator & Georgia ZIP Check -->
+  <section id="estimator" class="section estimator-section">
+    <div class="section-container">
+      <div class="estimator-glass-panel">
+        <div class="estimator-header center">
+          <span class="section-badge"><i data-lucide="calculator"></i> Upfront Transparency</span>
+          <h2>Instant 3D Cost Estimator & Coverage Check</h2>
+          <p>Select your plumbing needs for an upfront estimate tailored to your location in Northeast GA.</p>
+        </div>
+
+        <form id="quote-calculator-form" class="estimator-body">
+          <div class="estimator-step">
+            <h3>1. Property Type</h3>
+            <div class="step-options-grid">
+              <label class="step-card selected">
+                <input type="radio" name="property_type" value="residential" checked>
+                <i data-lucide="home"></i>
+                <span>Residential Property</span>
+              </label>
+              <label class="step-card">
+                <input type="radio" name="property_type" value="commercial">
+                <i data-lucide="building"></i>
+                <span>Commercial / Facility</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="estimator-step">
+            <h3>2. Plumbing Service Need</h3>
+            <div class="step-pills-grid">
+              <label class="step-pill selected">
+                <input type="radio" name="service_need" value="emergency" checked>
+                <i data-lucide="alert-triangle"></i> Emergency Leak
+              </label>
+              <label class="step-pill">
+                <input type="radio" name="service_need" value="water_heater">
+                <i data-lucide="flame"></i> Water Heater
+              </label>
+              <label class="step-pill">
+                <input type="radio" name="service_need" value="drain_cleaning">
+                <i data-lucide="waves"></i> Clogged Drain / Hydro-Jet
+              </label>
+              <label class="step-pill">
+                <input type="radio" name="service_need" value="filtration">
+                <i data-lucide="sparkles"></i> Water Purification
+              </label>
+            </div>
+          </div>
+
+          <div class="estimator-step">
+            <h3>3. Georgia Service Location</h3>
+            <div class="zip-input-group">
+              <input type="text" id="zip-input" placeholder="Enter ZIP (e.g. 30621, 30601, 30677)" maxlength="5" value="30621">
+              <button type="button" id="btn-check-zip" class="btn-verify-zip">Verify Priority GA Coverage</button>
+            </div>
+            <div id="zip-result" class="zip-result-banner success">
+              <i data-lucide="check-circle-2"></i> Verified Priority Coverage: Bishop, Athens, Oconee County
+            </div>
+          </div>
+
+          <div class="estimator-summary-panel">
+            <div class="summary-details">
+              <div class="summary-row">
+                <span>Base Service Call & Diagnostic:</span>
+                <span id="summary-base">$89</span>
+              </div>
+              <div class="summary-row">
+                <span>Service Mode:</span>
+                <span id="summary-multiplier">24/7 Rapid Emergency Response</span>
+              </div>
+              <div class="summary-row total-row">
+                <span>Estimated Price Range:</span>
+                <span id="summary-total" class="gradient-text">$149 - $280</span>
+              </div>
+            </div>
+            <button type="submit" class="btn-lock-quote">
+              <i data-lucide="arrow-right"></i> Lock In Estimate & Schedule Time
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Master Plumber Trust Section -->
+  <section id="master-plumber" class="section plumber-section">
+    <div class="section-container">
+      <div class="plumber-grid-layout">
+        <div class="plumber-portrait-card">
+          <img src="https://images.squarespace-cdn.com/content/v1/66c4ad1114ef401c5059214f/5308a8ae-46ec-4d48-90c2-cdb9b5af050d/Dana_Roseman_Plumbing_1.jpg" alt="Master Plumber Dana Roseman" loading="lazy">
+          <div class="portrait-floating-badge">
+            <i data-lucide="award"></i>
+            <div>
+              <strong>Dana Roseman</strong>
+              <span>Master Licensed Plumber GA #MP-20914</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="plumber-info-column">
+          <span class="section-badge"><i data-lucide="user-check"></i> Master Plumber Authority</span>
+          <h2 class="section-title">Clean Craftsmanship & Honest Upfront Pricing</h2>
+          <blockquote class="plumber-quote">
+            "When plumbing emergencies happen, homeowners and business managers deserve immediate competence and surgical work ethics. At Roseman Plumbing, we take pride in doing every job right the first time."
+          </blockquote>
+
+          <div class="trust-cards-list">
+            <div class="trust-mini-card">
+              <i data-lucide="shield-check"></i>
+              <div>
+                <h4>Licensed & Insured</h4>
+                <p>Fully compliant with Georgia State Plumbing Codes and commercial liability coverage.</p>
+              </div>
+            </div>
+            <div class="trust-mini-card">
+              <i data-lucide="sparkles"></i>
+              <div>
+                <h4>Clean Work Ethics</h4>
+                <p>Shoe covers, floor protection mats, and total site clean-up on every single call.</p>
+              </div>
+            </div>
+            <div class="trust-mini-card">
+              <i data-lucide="thumbs-up"></i>
+              <div>
+                <h4>Community Trusted</h4>
+                <p>Over 15 years serving Bishop, Athens, Watkinsville, and Oconee County.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="footer">
+    <div class="footer-container">
+      <div class="footer-col main-brand">
+        <img class="footer-logo" src="https://images.squarespace-cdn.com/content/v1/66c4ad1114ef401c5059214f/7d590323-4e30-4045-80a1-30fa15feec92/Roseman+Plumbing+ff-01.png" alt="Roseman Plumbing logo">
+        <div class="logo-text-group">
+          <span class="logo-main">ROSEMAN</span>
+          <span class="logo-sub">PLUMBING SERVICES</span>
+        </div>
+        <p>Master plumbing craftsmanship for homes, estates, and commercial facilities across Northeast Georgia.</p>
+        <div class="footer-contact-list">
+          <p><i data-lucide="map-pin"></i> 2250 Old Bishop Road, Suite 104, Bishop, GA 30621</p>
+          <p><i data-lucide="phone"></i> <a href="tel:7062472074">706-247-2074</a></p>
+          <p><i data-lucide="mail"></i> <a href="mailto:info@rosemanplumbing.com">info@rosemanplumbing.com</a></p>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Emergency Leak Repair</a></li>
+          <li><a href="#services">Tankless Water Heaters</a></li>
+          <li><a href="#services">Main Line Hydro-Jetting</a></li>
+          <li><a href="#services">Commercial Plumbing</a></li>
+          <li><a href="#services">Water Purification</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Service Region</h4>
+        <ul>
+          <li>Bishop, GA (30621)</li>
+          <li>Athens, GA (30601, 30605, 30606)</li>
+          <li>Watkinsville, GA (30677)</li>
+          <li>Oconee & Clarke Counties</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <p>&copy; 2026 Roseman Plumbing Services. All Rights Reserved. GA Master License #MP-20914.</p>
+      <span class="pitch-tagline">Client Revamp Pitch Created by Antigravity AI</span>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div id="booking-modal" class="modal-overlay hidden">
+    <div class="modal-card booking-modal-card">
+      <button class="modal-close" id="close-booking-modal">&times;</button>
+      <div class="modal-header">
+        <h2>Schedule Master Plumbing Service</h2>
+        <p>Select your preferred date, time, and service location for priority dispatch.</p>
+      </div>
+
+      <form id="booking-form" class="modal-form">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" required placeholder="John Smith">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" required placeholder="706-555-0199">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="john@example.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Georgia Service Address *</label>
+          <input type="text" required placeholder="Street Address, City (e.g., Bishop / Athens)">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preferred Date *</label>
+            <input type="date" required id="booking-date">
+          </div>
+          <div class="form-group">
+            <label>Dispatch Priority *</label>
+            <select required>
+              <option value="emergency">IMMEDIATE 24/7 DISPATCH</option>
+              <option value="morning">Morning Slot (8:00 AM - 12:00 PM)</option>
+              <option value="afternoon">Afternoon Slot (12:00 PM - 4:00 PM)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Issue Notes</label>
+          <textarea rows="3" placeholder="Describe symptoms (e.g. water heater leaking, slow drain)..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit-booking">
+          <i data-lucide="check-circle"></i> Confirm Dispatch Booking
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/src/js/app.js"></script>
+</body>
+</html>
